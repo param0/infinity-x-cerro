@@ -21,7 +21,8 @@
 # Полезные переопределения:
 #   NO_SYNC=1    bash ~/build-infinity-cerro.sh   # пропустить синк, сразу собирать
 #   SYNC_ONLY=1  bash ~/build-infinity-cerro.sh   # только исходники
-#   WIPE_OUT=1   bash ~/build-infinity-cerro.sh   # снести out/
+#   WIPE_OUT=1   bash ~/build-infinity-cerro.sh   # снести out/ целиком
+#   INSTALLCLEAN=1 ...                            # почистить staging-образы в out/, сохранив кэш сборки (по умолчанию auto)
 #   SYNC_THREADS=1 ...                            # если плохой канал
 #   BUILD_THREADS=8 ...                           # если мало памяти
 #   WITH_GAPPS=false ...                          # собрать без GApps
@@ -70,19 +71,24 @@ SYNC_RETRIES="${SYNC_RETRIES:-8}"
 NO_SYNC="${NO_SYNC:-0}"
 SYNC_ONLY="${SYNC_ONLY:-0}"
 WIPE_OUT="${WIPE_OUT:-auto}"
+INSTALLCLEAN="${INSTALLCLEAN:-auto}"
 USE_CCACHE_BUILD="true"
 CCACHE_SIZE="${CCACHE_SIZE:-50G}"
 
 # 31 ГБ RAM на 16 потоков — впритык, ограничиваем тяжёлые по памяти шаги
 HIGHMEM_JOBS="${HIGHMEM_JOBS:-4}"
 
-# Полная прошивка куда прожорливее recovery: исходники ~120 ГБ + out ~150 ГБ
-# Порог свободного места. Полный прогон тянет исходники (~145 ГБ) и
-# раскладывает out/ (~155 ГБ) с нуля; при NO_SYNC=1 и то и другое уже на диске,
-# и дописывается только упаковка (target_files, образы, OTA-zip) — отдельный,
-# куда меньший порог, иначе проверка впустую блокирует доработку сборки.
+# Порог свободного места зависит от того, что уже лежит на диске:
+#   - с нуля: исходники (~145 ГБ) + out/ (~155 ГБ) -> 280 ГБ
+#   - исходники есть, out/ нет (или WIPE_OUT=1)    -> 170 ГБ
+#   - инкрементальное обновление (4.2 -> 4.3) или NO_SYNC=1: и исходники,
+#     и out/ уже на диске, нужна только дельта + упаковка образов -> 60 ГБ
 if [ "$NO_SYNC" = "1" ]; then
     NEED_FREE_GB="${NEED_FREE_GB:-60}"
+elif [ -d "$WORK_DIR/.repo" ] && [ -d "$WORK_DIR/out" ] && [ "$WIPE_OUT" != "1" ]; then
+    NEED_FREE_GB="${NEED_FREE_GB:-60}"
+elif [ -d "$WORK_DIR/.repo" ]; then
+    NEED_FREE_GB="${NEED_FREE_GB:-170}"
 else
     NEED_FREE_GB="${NEED_FREE_GB:-280}"
 fi
@@ -163,6 +169,18 @@ cat > .repo/local_manifests/cerro.xml <<MANIFEST
   <project path="kernel/nubia/sm8650-modules"     name="kernel_nubia_sm8650-modules"             remote="evox"   revision="$TREE_BRANCH" />
 </manifest>
 MANIFEST
+
+echo "== Сбрасываю локальные правки скрипта перед repo sync =="
+# Шаги 1–13 правят отслеживаемые файлы в этих репозиториях. Если upstream
+# обновился (например, frameworks/base при переходе 4.2 -> 4.3), repo sync
+# откажется обновлять дерево с незакоммиченными изменениями. После синка
+# все правки применятся заново.
+for r in "$DT" device/nubia/sm8650-common packages/apps/NubiaParts \
+         hardware/dolby frameworks/base vendor/nubia/sm8650-common; do
+    if [ -d "$WORK_DIR/$r/.git" ] || [ -f "$WORK_DIR/$r/.git" ]; then
+        git -C "$WORK_DIR/$r" checkout -- .
+    fi
+done
 
 echo "== repo sync -j$SYNC_THREADS (до $SYNC_RETRIES попыток) =="
 SYNC_CMD="repo sync -c -j$SYNC_THREADS --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync"
@@ -1210,6 +1228,21 @@ if [ $rc -ne 0 ] || [ "$TARGET_PRODUCT" != "$PRODUCT" ]; then
     echo "   вручную: source build/envsetup.sh && lunch (меню)."
     exit 1
 fi
+
+# При обновлении версии (например, 4.2 -> 4.3) или после синка с уже
+# существующим out/ делаем installclean: чистятся только staging-каталоги
+# образов (чтобы в сборку не попали удалённые пакеты вроде AppLocker и старый
+# build.prop), а кэш Soong/Ninja, объектные файлы и ядро сохраняются.
+VER_STAMP="$WORK_DIR/out/.infinity_version"
+CUR_VER="$(grep -m1 '^INFINITYVERSION' "$WORK_DIR/vendor/infinity/config/version.mk" 2>/dev/null | awk '{print $NF}')"
+PREV_VER="$(cat "$VER_STAMP" 2>/dev/null || true)"
+if [ "$INSTALLCLEAN" = "1" ] || \
+   { [ "$INSTALLCLEAN" = "auto" ] && [ -d "$WORK_DIR/out/target/product/$DEVICE" ] && \
+     { [ "$NO_SYNC" != "1" ] || { [ -n "$CUR_VER" ] && [ "$CUR_VER" != "$PREV_VER" ]; }; }; }; then
+    echo "== m installclean (обновление ${PREV_VER:-?} -> ${CUR_VER:-?}, кэш сборки сохраняется) =="
+    m installclean
+fi
+[ -n "$CUR_VER" ] && echo "$CUR_VER" > "$VER_STAMP"
 
 BUILD_LOG="$LOG_DIR/build-$(date +%Y%m%d-%H%M%S).log"
 echo "== Сборка: m bacon -j$BUILD_THREADS =="
