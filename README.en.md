@@ -22,9 +22,6 @@ Reproducible build script, 13 hardware-verified tree fixes, ready diffs, and ful
 
 ---
 
-> [!WARNING]
-> This build is **unofficial** and is not supported by the Project Infinity X team. Back up important data before flashing; whoever flashes it owns the consequences.
-
 ### Current Release Summary
 
 | Field | Value |
