@@ -109,13 +109,11 @@ cat Project_Infinity-X-4.3-cerro-10.12.2026-GAPPS-UNOFFICIAL.zip.part-* \
 sha256sum -c SHA256SUMS
 ```
 
-**Windows (PowerShell):**
+**Windows (PowerShell или cmd):**
 
 ```powershell
-cmd /c copy /b Project_Infinity-X-4.3-cerro-10.12.2026-GAPPS-UNOFFICIAL.zip.part-00 ^
-  + Project_Infinity-X-4.3-cerro-10.12.2026-GAPPS-UNOFFICIAL.zip.part-01 ^
-  Project_Infinity-X-4.3-cerro-10.12.2026-GAPPS-UNOFFICIAL.zip
-Get-FileHash Project_Infinity-X-4.3-cerro-10.12.2026-GAPPS-UNOFFICIAL.zip -Algorithm SHA256
+cmd /c "copy /b Project_Infinity-X-4.3-cerro-10.12.2026-GAPPS-UNOFFICIAL.zip.part-00+Project_Infinity-X-4.3-cerro-10.12.2026-GAPPS-UNOFFICIAL.zip.part-01 Project_Infinity-X-4.3-cerro-10.12.2026-GAPPS-UNOFFICIAL.zip"
+certutil -hashfile Project_Infinity-X-4.3-cerro-10.12.2026-GAPPS-UNOFFICIAL.zip SHA256
 ```
 
 Ожидаемый `SHA-256` склеенного архива:
