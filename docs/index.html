@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Infinity X 17 · nubia Z60 Ultra</title>
+<meta name="description" content="Unofficial Project Infinity X v4.3 (Android 17, GAPPS) for nubia Z60 Ultra (cerro / NX721J) with reproducible build script and browser auto-installer.">
+<meta property="og:title" content="Project Infinity X 17 on nubia Z60 Ultra">
+<meta property="og:image" content="https://param0.github.io/infinity-x-cerro/img/banner.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 8.5c-2.2 0-4 1.5-4 3.5s1.8 3.5 4 3.5c2.4 0 3.7-2 5-3.5 1.3-1.5 2.6-3.5 5-3.5 2.2 0 4 1.5 4 3.5s-1.8 3.5-4 3.5c-2.4 0-3.7-2-5-3.5C10.7 10.5 9.4 8.5 7 8.5z' fill='none' stroke='%230067c0' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>:root:not([data-lang=ru]) [lang=ru]:not(html), :root[data-lang=ru] [lang=en]:not(html) { display: none; }</style>
+<script>
+(() => { const r = document.documentElement, get = k => { try { return localStorage.getItem(k); } catch { return null; } }, q = new URLSearchParams(location.search).get("lang");
+  r.dataset.lang = r.lang = (q || get("lang") || navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en"; r.dataset.theme = get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); })();
+</script>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <b>nubia Z60 Ultra</b>
+  <nav>
+    <a href="#works"><span lang="ru">Что работает</span><span lang="en">What works</span></a>
+    <a href="#install"><span lang="ru">Установка</span><span lang="en">Installation</span></a>
+    <a href="#faq"><span lang="ru">Вопросы</span><span lang="en">Questions</span></a>
+  </nav>
+  <button type="button" id="lang"><span lang="ru">English</span><span lang="en">Русский</span></button>
+  <button type="button" id="theme" aria-label="Theme"><svg class="i" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></svg></button>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <h1><span lang="ru">Project Infinity X 17 для nubia Z60 Ultra</span><span lang="en">Project Infinity X 17 for nubia Z60 Ultra</span></h1>
+  <p class="lead soft" lang="ru">Неофициальная сборка Project Infinity X v4.3 (Android 17, патч безопасности 2026-12-01, GApps в комплекте) для nubia Z60 Ultra (NX721J / cerro) с 13 выверенными правками дерева и автоустановщиком в браузере.</p><p class="lead soft" lang="en">Unofficial Project Infinity X v4.3 (Android 17, 2026-12-01 security patch, GApps included) for nubia Z60 Ultra (NX721J / cerro) with 13 device-tested tree fixes and a browser-based auto-installer.</p>
+  <div class="acts">
+    <a class="btn main" href="https://github.com/param0/infinity-x-cerro/releases/latest"><span lang="ru">Скачать релиз</span><span lang="en">Download release</span></a>
+    <a class="btn" href="#install"><span lang="ru">Попробовать установщик</span><span lang="en">Try the installer</span></a>
+    <a class="btn" href="https://github.com/param0/infinity-x-cerro">GitHub</a>
+  </div>
+  <img src="img/banner.jpg" width="2560" height="1440" alt="Project Infinity X 17 on nubia Z60 Ultra">
+</div></header>
+
+<main class="wrap">
+<section id="works">
+  <h2><span lang="ru">Что работает</span><span lang="en">What works</span></h2>
+  <p class="soft" lang="ru">Синяя плитка работает, с рамкой — частично, серая — пока нет. Нажмите на любую, чтобы увидеть подробности.</p><p class="soft" lang="en">A lit tile works, an outlined one works partly, a grey one is missing. Click any tile for details.</p>
+  <div class="chips" role="group">
+    <button type="button" data-show="" aria-pressed="true"><span lang="ru">Всё</span><span lang="en">Everything</span></button><button type="button" data-show="on" aria-pressed="false"><span lang="ru">Работает</span><span lang="en">Works</span> · 8</button>
+  </div>
+  <div class="status"><div class="tiles">
+<button type="button" class="tile on" data-id="android" data-state="on" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><b><span lang="ru">Android 17</span><span lang="en">Android 17</span></b><span><span lang="ru">Infinity X v4.3</span><span lang="en">Infinity X v4.3</span></span><template><span class="tag on"><span lang="ru">Работает</span><span lang="en">Works</span></span><h3><span lang="ru">Android 17</span><span lang="en">Android 17</span></h3><p lang="ru">База Android 17 (SDK 37), декабрьский патч безопасности 2026-12-01, GApps уже внутри.</p><p lang="en">Android 17 (SDK 37), 2026-12-01 security patch, GApps pre-installed.</p></template></button>
+<button type="button" class="tile on" data-id="screen" data-state="on" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM9 20h6M12 16v4"/></svg><b><span lang="ru">Экран 120 Гц</span><span lang="en">120 Hz OLED</span></b><span><span lang="ru">UDFPS + UDC</span><span lang="en">UDFPS + UDC</span></span><template><span class="tag on"><span lang="ru">Работает</span><span lang="en">Works</span></span><h3><span lang="ru">Экран 120 Гц</span><span lang="en">120 Hz OLED</span></h3><p lang="ru">Плавная герцовка, повышенный запас яркости, быстрая анимация UDFPS и точное смещение UDC-точки.</p><p lang="en">Smooth refresh switching, boosted peak brightness, fast UDFPS and calibrated UDC cutout.</p></template></button>
+<button type="button" class="tile on" data-id="audio" data-state="on" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6l-4.5 4zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><b><span lang="ru">Dolby Atmos</span><span lang="en">Dolby Atmos</span></b><span><span lang="ru">стерео + LHDC</span><span lang="en">stereo + LHDC</span></span><template><span class="tag on"><span lang="ru">Работает</span><span lang="en">Works</span></span><h3><span lang="ru">Dolby Atmos</span><span lang="en">Dolby Atmos</span></h3><p lang="ru">Встроенный Dolby Atmos, чистые стереодинамики и возвращённый Bluetooth-кодек LHDC.</p><p lang="en">Working Dolby Atmos, stereo speakers and restored LHDC Bluetooth codec.</p></template></button>
+<button type="button" class="tile on" data-id="camera" data-state="on" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.4l1.4-2.4h6.4L16.6 8H20v11H4zM8.7 13.3a3.3 3.3 0 1 0 6.6 0 3.3 3.3 0 1 0-6.6 0"/></svg><b><span lang="ru">Камеры</span><span lang="en">Cameras</span></b><span><span lang="ru">codec2 ABI фикс</span><span lang="en">codec2 ABI fixed</span></span><template><span class="tag on"><span lang="ru">Работает</span><span lang="en">Works</span></span><h3><span lang="ru">Камеры</span><span lang="en">Cameras</span></h3><p lang="ru">Все объективы и аппаратные кодеки видео (исправлен ABI codec2 288).</p><p lang="en">All lenses and hardware video codecs with codec2 ABI 288 fix.</p></template></button>
+<button type="button" class="tile on" data-id="wifi" data-state="on" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5a12 12 0 0 1 17 0M6.4 12.6a8 8 0 0 1 11.2 0M9.3 15.6a4 4 0 0 1 5.4 0M12 18.6h.01"/></svg><b><span lang="ru">Wi-Fi 7, 5G, BT</span><span lang="en">Wi-Fi 7, 5G, BT</span></b><span><span lang="ru">связь и NFC</span><span lang="en">cellular & NFC</span></span><template><span class="tag on"><span lang="ru">Работает</span><span lang="en">Works</span></span><h3><span lang="ru">Wi-Fi 7, 5G, BT</span><span lang="en">Wi-Fi 7, 5G, BT</span></h3><p lang="ru">Wi-Fi 7, 5G/LTE, VoLTE, Bluetooth и исправленный NFC.</p><p lang="en">Wi-Fi 7, 5G/LTE, VoLTE, Bluetooth and fixed NFC.</p></template></button>
+<button type="button" class="tile on" data-id="ui" data-state="on" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 4.5-9 4.5-9-4.5L12 4zM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg><b><span lang="ru">Material 3 UI</span><span lang="en">Material 3 UI</span></b><span><span lang="ru">NubiaParts + жесты</span><span lang="en">NubiaParts + gestures</span></span><template><span class="tag on"><span lang="ru">Работает</span><span lang="en">Works</span></span><h3><span lang="ru">Material 3 UI</span><span lang="en">Material 3 UI</span></h3><p lang="ru">Обновлённые MD3 Dialer/Messages/Updater, NubiaParts, App Lock и расширенные жесты.</p><p lang="en">Updated MD3 Dialer/Messages/Updater, NubiaParts, App Lock and navigation gestures.</p></template></button>
+<button type="button" class="tile on" data-id="ab" data-state="on" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 19h14"/></svg><b><span lang="ru">A/B OTA</span><span lang="en">A/B OTA</span></b><span><span lang="ru">без вайпа при апдейте</span><span lang="en">dirty-flash safe</span></span><template><span class="tag on"><span lang="ru">Работает</span><span lang="en">Works</span></span><h3><span lang="ru">A/B OTA</span><span lang="en">A/B OTA</span></h3><p lang="ru">Обновление 4.2 → 4.3 ставится в неактивный слот без потери приложений и файлов.</p><p lang="en">Updating 4.2 → 4.3 flashes to the inactive slot without wiping apps or files.</p></template></button>
+<button type="button" class="tile on" data-id="build" data-state="on" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM8 10l3 2.5L8 15M13 15h3"/></svg><b><span lang="ru">Сборка с нуля</span><span lang="en">Reproducible</span></b><span><span lang="ru">13 правок дерева</span><span lang="en">13 tree fixes</span></span><template><span class="tag on"><span lang="ru">Работает</span><span lang="en">Works</span></span><h3><span lang="ru">Сборка с нуля</span><span lang="en">Reproducible</span></h3><p lang="ru">Воспроизводимый скрипт build-infinity-cerro.sh со всеми патчами и комментариями.</p><p lang="en">Full build-infinity-cerro.sh script with all 13 documented fixes.</p></template></button>
+  </div><aside class="about" id="about" aria-live="polite"><button type="button" aria-label="Close">×</button><div></div></aside></div>
+</section>
+
+<section id="install">
+  <h2><span lang="ru">Как поставить</span><span lang="en">How to install</span></h2>
+  <p class="soft" lang="ru">Больше не нужно вручную склеивать part-00 и part-01 или сверять SHA-256: автоустановщик в браузере сам скачает части, соберёт архив, проверит сумму и запустит adb sideload.</p><p class="soft" lang="en">No more manually joining part-00/part-01 or running sha256sum: the browser installer downloads all parts, joins and verifies the archive, and runs adb sideload for you.</p>
+  <ol class="steps">
+<li><h3><span lang="ru">Подготовьте телефон</span><span lang="en">Prepare the phone</span></h3><p lang="ru">Разблокируйте загрузчик. Если ставите поверх другой прошивки, сохраните важные файлы заранее.</p><p lang="en">Unlock the bootloader. Back up important data if switching from another ROM.</p></li>
+<li><h3><span lang="ru">Запустите автоустановщик</span><span lang="en">Run the auto-installer</span></h3><p lang="ru">Распакуйте архив и откройте <code>install.cmd</code> (Windows), <code>./install.sh</code> (Linux) или <code>install.command</code> (macOS).</p><p lang="en">Unpack the archive and run <code>install.cmd</code> (Windows), <code>./install.sh</code> (Linux) or <code>install.command</code> (macOS).</p></li>
+<li><h3><span lang="ru">Дождитесь завершения sideload</span><span lang="en">Let sideload finish</span></h3><p lang="ru">Установщик сам скачает <code>part-00</code> и <code>part-01</code>, склеит их, сверит SHA-256 и прошьёт телефон.</p><p lang="en">The installer downloads <code>part-00</code> & <code>part-01</code>, joins them, checks SHA-256 and sideloads the ROM.</p></li>
+  </ol>
+  <h3 style="margin-top:44px"><span lang="ru">Попробуйте установщик прямо здесь</span><span lang="en">Try the installer right here</span></h3>
+  <p class="soft" lang="ru">Это настоящий мастер установки в браузере, но телефон за ним выдуманный: ничего не скачивается и не прошивается.</p><p class="soft" lang="en">This is the real browser installer wizard with a simulated phone behind it: nothing is downloaded or flashed.</p>
+  <div class="window" id="try" style="margin-top:18px">
+    <div class="cap"><span><span lang="ru">Автоустановщик</span><span lang="en">Auto-installer</span></span><a href="try/" target="_blank"><span lang="ru">Открыть отдельно</span><span lang="en">Open separately</span></a></div>
+    <div class="cover" style="min-height:360px"><img src="img/banner.jpg" alt="" style="opacity:.25"><button type="button" class="btn main"><span lang="ru">Запустить пробный установщик</span><span lang="en">Start the try-out</span></button></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 style="margin-bottom:20px"><span lang="ru">Вопросы</span><span lang="en">Questions</span></h2>
+  <div class="faq">
+<details><summary><span lang="ru">Нужен ли Format Data при обновлении с 4.2 на 4.3?</span><span lang="en">Do I need Format Data when updating from 4.2 to 4.3?</span></summary><p lang="ru">Нет! Это полный A/B OTA-пакет — при обновлении с Infinity X данные сохраняются. Format Data нужен только при переходе с другой прошивки.</p><p lang="en">No! It is a full A/B OTA package — updating from Infinity X preserves data. Format Data is only needed when coming from another ROM.</p></details>
+<details><summary><span lang="ru">Почему архив в релизе разбит на part-00 и part-01?</span><span lang="en">Why is the release split into part-00 and part-01?</span></summary><p lang="ru">Из-за лимита GitHub 2 ГБ на файл. Автоустановщик скачивает и склеивает их автоматически, вручную ничего делать не нужно.</p><p lang="en">Because of GitHub's 2 GB per-file limit. The auto-installer downloads, joins and verifies them automatically.</p></details>
+<details><summary><span lang="ru">Как собрать прошивку самому?</span><span lang="en">How do I build it from source?</span></summary><p lang="ru">Запустите <code>bash build-infinity-cerro.sh</code> (нужно ~280 ГБ с нуля или ~60 ГБ для инкрементальной пересборки).</p><p lang="en">Run <code>bash build-infinity-cerro.sh</code> (requires ~280 GB from scratch or ~60 GB for incremental rebuilds).</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="https://github.com/param0/infinity-x-cerro"><span lang="ru">Исходники</span><span lang="en">Sources</span></a><a href="https://param0.github.io/Nubia-Z60-Ultra-Windows/">Windows 11</a><a href="https://param0.github.io/Nubia-Z60-Ultra-ArchLinuxARM/">Arch Linux ARM</a><a href="https://param0.github.io/Nubia-Z60-Ultra-UEFI/">UEFI Boot Menu</a><a href="https://param0.github.io/uwuaosp-cerro/">uwuAOSP 17</a><a href="https://param0.github.io/aera-cerro-build/">AERA Recovery</a><span><span lang="ru">Неофициальный проект сообщества для nubia Z60 Ultra (cerro).</span><span lang="en">Unofficial community project for nubia Z60 Ultra (cerro).</span></span></div></footer>
+<dialog class="view" id="view"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script src="site.js"></script>
+</body>
+</html>

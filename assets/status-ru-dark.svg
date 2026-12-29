@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 208" width="1240" height="208" role="img" aria-label="Project Infinity X 17 для nubia Z60 Ultra" font-family="'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,'Noto Sans',Roboto,sans-serif">
+<title>Project Infinity X 17 для nubia Z60 Ultra</title>
+<g><title>Android 17: работает</title><rect x="2" y="2" width="196" height="96" rx="8" fill="#4cc2ff" stroke="#4cc2ff" stroke-width="1.5"/>
+<path transform="translate(15 13)" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="none" stroke="#04161f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="62" font-size="16.500" font-weight="600" fill="#04161f">Android 17</text><text x="16" y="82" font-size="13.500" fill="#0b3a52">Infinity X v4.3</text></g>
+<g><title>Экран 120 Гц: работает</title><rect x="210" y="2" width="196" height="96" rx="8" fill="#4cc2ff" stroke="#4cc2ff" stroke-width="1.5"/>
+<path transform="translate(223 13)" d="M4 5h16v11H4zM9 20h6M12 16v4" fill="none" stroke="#04161f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="224" y="62" font-size="16.500" font-weight="600" fill="#04161f">Экран 120 Гц</text><text x="224" y="82" font-size="13.500" fill="#0b3a52">UDFPS + UDC</text></g>
+<g><title>Dolby Atmos: работает</title><rect x="418" y="2" width="196" height="96" rx="8" fill="#4cc2ff" stroke="#4cc2ff" stroke-width="1.5"/>
+<path transform="translate(431 13)" d="M4 10v4h3.5L12 18V6l-4.5 4zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="#04161f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="432" y="62" font-size="16.500" font-weight="600" fill="#04161f">Dolby Atmos</text><text x="432" y="82" font-size="13.500" fill="#0b3a52">стерео + LHDC</text></g>
+<g><title>Камеры: работает</title><rect x="626" y="2" width="196" height="96" rx="8" fill="#4cc2ff" stroke="#4cc2ff" stroke-width="1.5"/>
+<path transform="translate(639 13)" d="M4 8h3.4l1.4-2.4h6.4L16.6 8H20v11H4zM8.7 13.3a3.3 3.3 0 1 0 6.6 0 3.3 3.3 0 1 0-6.6 0" fill="none" stroke="#04161f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640" y="62" font-size="16.500" font-weight="600" fill="#04161f">Камеры</text><text x="640" y="82" font-size="13.500" fill="#0b3a52">codec2 ABI фикс</text></g>
+<g><title>Wi-Fi 7, 5G, BT: работает</title><rect x="834" y="2" width="196" height="96" rx="8" fill="#4cc2ff" stroke="#4cc2ff" stroke-width="1.5"/>
+<path transform="translate(847 13)" d="M3.5 9.5a12 12 0 0 1 17 0M6.4 12.6a8 8 0 0 1 11.2 0M9.3 15.6a4 4 0 0 1 5.4 0M12 18.6h.01" fill="none" stroke="#04161f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="848" y="62" font-size="16.500" font-weight="600" fill="#04161f">Wi-Fi 7, 5G, BT</text><text x="848" y="82" font-size="13.500" fill="#0b3a52">связь и NFC</text></g>
+<g><title>Material 3 UI: работает</title><rect x="1042" y="2" width="196" height="96" rx="8" fill="#4cc2ff" stroke="#4cc2ff" stroke-width="1.5"/>
+<path transform="translate(1055 13)" d="M12 4l9 4.5-9 4.5-9-4.5L12 4zM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" fill="none" stroke="#04161f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1056" y="62" font-size="16.500" font-weight="600" fill="#04161f">Material 3 UI</text><text x="1056" y="82" font-size="13.500" fill="#0b3a52">NubiaParts + жесты</text></g>
+<g><title>A/B OTA: работает</title><rect x="2" y="110" width="196" height="96" rx="8" fill="#4cc2ff" stroke="#4cc2ff" stroke-width="1.5"/>
+<path transform="translate(15 121)" d="M12 4v11M7 11l5 5 5-5M5 19h14" fill="none" stroke="#04161f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="170" font-size="16.500" font-weight="600" fill="#04161f">A/B OTA</text><text x="16" y="190" font-size="13.500" fill="#0b3a52">без вайпа при апдейте</text></g>
+<g><title>Сборка с нуля: работает</title><rect x="210" y="110" width="196" height="96" rx="8" fill="#4cc2ff" stroke="#4cc2ff" stroke-width="1.5"/>
+<path transform="translate(223 121)" d="M4 6h16v12H4zM8 10l3 2.5L8 15M13 15h3" fill="none" stroke="#04161f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="224" y="170" font-size="16.500" font-weight="600" fill="#04161f">Сборка с нуля</text><text x="224" y="190" font-size="13.500" fill="#0b3a52">13 правок дерева</text></g>
+</svg>
