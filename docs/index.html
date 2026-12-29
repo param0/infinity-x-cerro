@@ -14,6 +14,7 @@
 (() => { const r = document.documentElement, get = k => { try { return localStorage.getItem(k); } catch { return null; } }, q = new URLSearchParams(location.search).get("lang");
   r.dataset.lang = r.lang = (q || get("lang") || navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en"; r.dataset.theme = get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); })();
 </script>
+<style id="tone">:root { --c1: #3f9bff; --c2: #2b50ff; --c3: #22d3ee; }</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -32,7 +33,7 @@
   <p class="lead soft" lang="ru">Неофициальная сборка Project Infinity X v4.3 (Android 17, патч безопасности 2026-12-01, GApps в комплекте) для nubia Z60 Ultra (NX721J / cerro) с 13 выверенными правками дерева и автоустановщиком в браузере.</p><p class="lead soft" lang="en">Unofficial Project Infinity X v4.3 (Android 17, 2026-12-01 security patch, GApps included) for nubia Z60 Ultra (NX721J / cerro) with 13 device-tested tree fixes and a browser-based auto-installer.</p>
   <div class="acts">
     <a class="btn main" href="https://github.com/param0/infinity-x-cerro/releases/latest"><span lang="ru">Скачать релиз</span><span lang="en">Download release</span></a>
-    <a class="btn" href="#install"><span lang="ru">Попробовать установщик</span><span lang="en">Try the installer</span></a>
+    <a class="btn" href="flash/"><span lang="ru">Прошить из браузера</span><span lang="en">Flash from the browser</span></a>
     <a class="btn" href="https://github.com/param0/infinity-x-cerro">GitHub</a>
   </div>
   <img src="img/banner.jpg" width="2560" height="1440" alt="Project Infinity X 17 on nubia Z60 Ultra">
@@ -41,7 +42,7 @@
 <main class="wrap">
 <section id="works">
   <h2><span lang="ru">Что работает</span><span lang="en">What works</span></h2>
-  <p class="soft" lang="ru">Синяя плитка работает, с рамкой — частично, серая — пока нет. Нажмите на любую, чтобы увидеть подробности.</p><p class="soft" lang="en">A lit tile works, an outlined one works partly, a grey one is missing. Click any tile for details.</p>
+  <p class="soft" lang="ru">Яркая плитка работает, с рамкой — частично, серая — пока нет. Нажмите на любую, чтобы увидеть подробности.</p><p class="soft" lang="en">A lit tile works, an outlined one works partly, a grey one is missing. Click any tile for details.</p>
   <div class="chips" role="group">
     <button type="button" data-show="" aria-pressed="true"><span lang="ru">Всё</span><span lang="en">Everything</span></button><button type="button" data-show="on" aria-pressed="false"><span lang="ru">Работает</span><span lang="en">Works</span> · 8</button>
   </div>
@@ -60,6 +61,10 @@
 <section id="install">
   <h2><span lang="ru">Как поставить</span><span lang="en">How to install</span></h2>
   <p class="soft" lang="ru">Больше не нужно вручную склеивать part-00 и part-01 или сверять SHA-256: автоустановщик в браузере сам скачает части, соберёт архив, проверит сумму и запустит adb sideload.</p><p class="soft" lang="en">No more manually joining part-00/part-01 or running sha256sum: the browser installer downloads all parts, joins and verifies the archive, and runs adb sideload for you.</p>
+  <!-- ways --><div class="ways" id="ways">
+    <div class="way"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M12 3l-2.500 3.500h5zM12 13l-4-2.500V8.500M12 11l4-2.500V6.500M10 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><h3><span lang="ru">Прошить прямо из браузера</span><span lang="en">Flash right from the browser</span></h3><ul><li><span lang="ru">Ничего устанавливать не нужно</span><span lang="en">Nothing to install</span></li><li><span lang="ru">Работает по WebUSB в Chrome, Edge и Opera</span><span lang="en">Works over WebUSB in Chrome, Edge and Opera</span></li><li><span lang="ru">Части архива или уже склеенный файл</span><span lang="en">Archive parts or an already joined file</span></li><li><span lang="ru">SHA-256 проверяется до прошивки</span><span lang="en">SHA-256 is checked before flashing</span></li></ul><a class="btn main" href="flash/"><span lang="ru">Открыть прошивальщик</span><span lang="en">Open the flasher</span></a></div>
+    <div class="way"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg><h3><span lang="ru">Автоустановщик на компьютере</span><span lang="en">Auto-installer on a computer</span></h3><ul><li><span lang="ru">Сам скачивает релиз, adb и fastboot</span><span lang="en">Downloads the release, adb and fastboot itself</span></li><li><span lang="ru">Склеивает части и проверяет сумму</span><span lang="en">Joins the parts and verifies the checksum</span></li><li><span lang="ru">Принимает и ваши файлы</span><span lang="en">Accepts your own files too</span></li><li><span lang="ru">Windows, Linux и macOS</span><span lang="en">Windows, Linux and macOS</span></li></ul><a class="btn" href="https://github.com/param0/infinity-x-cerro/archive/refs/heads/main.zip"><span lang="ru">Скачать установщик</span><span lang="en">Get the installer</span></a></div>
+  </div><!-- /ways -->
   <ol class="steps">
 <li><h3><span lang="ru">Подготовьте телефон</span><span lang="en">Prepare the phone</span></h3><p lang="ru">Разблокируйте загрузчик. Если ставите поверх другой прошивки, сохраните важные файлы заранее.</p><p lang="en">Unlock the bootloader. Back up important data if switching from another ROM.</p></li>
 <li><h3><span lang="ru">Запустите автоустановщик</span><span lang="en">Run the auto-installer</span></h3><p lang="ru">Распакуйте архив и откройте <code>install.cmd</code> (Windows), <code>./install.sh</code> (Linux) или <code>install.command</code> (macOS).</p><p lang="en">Unpack the archive and run <code>install.cmd</code> (Windows), <code>./install.sh</code> (Linux) or <code>install.command</code> (macOS).</p></li>

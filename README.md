@@ -4,7 +4,7 @@
 
 Unofficial Project Infinity X v4.3 (Android 17, 2026-12-01 security patch, GApps included) for nubia Z60 Ultra (NX721J / cerro) with 13 device-tested tree fixes and a browser-based auto-installer.
 
-**[Download release](../../releases/latest)** &nbsp;·&nbsp; **[Try the installer in your browser](https://param0.github.io/infinity-x-cerro/?lang=en#install)** &nbsp;·&nbsp; [Project page](https://param0.github.io/infinity-x-cerro/?lang=en) &nbsp;·&nbsp; [По-русски](README.ru.md)
+**[Download release](../../releases/latest)** &nbsp;·&nbsp; **[Flash right from the browser](https://param0.github.io/infinity-x-cerro/flash/)** &nbsp;·&nbsp; **[Try the installer in your browser](https://param0.github.io/infinity-x-cerro/?lang=en#install)** &nbsp;·&nbsp; [Project page](https://param0.github.io/infinity-x-cerro/?lang=en) &nbsp;·&nbsp; [По-русски](README.ru.md)
 
 ## What works
 
@@ -28,6 +28,11 @@ A blue tile works, an outlined one works partly, a grey one is not supported yet
 </details>
 
 ## Browser-based auto-installer (Windows / Linux / macOS)
+
+There are two ways, both verify the checksum:
+
+- **[From the browser](https://param0.github.io/infinity-x-cerro/flash/)**: Chrome, Edge or Opera, no programs to install. Put the phone into ADB Sideload and pick the `part-*` files or an already joined archive. The browser itself downloads the files with the buttons on the page.
+- **The auto-installer on a computer** below: downloads the release, `adb` and `fastboot` and joins the parts. Your own files work too.
 
 No more manually joining part-00/part-01 or running sha256sum: the browser installer downloads all parts, joins and verifies the archive, and runs adb sideload for you.
 

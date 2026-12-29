@@ -1,44 +1,82 @@
 {
-  "repo": "infinity-x-cerro",
-  "kind": "rom",
-  "demo_mode": "sideload",
-  "version": "v4.3",
-  "title_ru": "Project Infinity X 17",
-  "title_en": "Project Infinity X 17",
-  "connect_ru": "Подключите телефон в Android (с отладкой по USB), в Recovery, в режиме ADB Sideload или в Fastboot.",
-  "connect_en": "Connect your phone in Android (USB debugging on), Recovery, ADB Sideload, or Fastboot.",
-  "modes": [
-    {
-      "key": "update",
-      "title_ru": "Обновить прошивку (данные сохраняются)",
-      "title_en": "Update ROM (keep apps and data)",
-      "desc_ru": "Скачивает и склеивает части OTA, сверяет SHA-256 и прошивает через adb sideload в неактивный слот.",
-      "desc_en": "Downloads & joins OTA parts, verifies SHA-256 and flashes via adb sideload into the inactive slot."
-    },
-    {
-      "key": "clean",
-      "title_ru": "Чистая установка (переход с другой прошивки)",
-      "title_en": "Clean install (switching from another ROM)",
-      "desc_ru": "Прошивает OTA через adb sideload; после завершения нужно выполнить Format Data в Recovery.",
-      "desc_en": "Flashes OTA via adb sideload; perform Format Data in Recovery right after.",
-      "erases_ru": "При переходе с другой прошивки потребуется Format Data в Recovery — все данные телефона сотрутся.",
-      "erases_en": "Switching from another ROM requires Format Data in Recovery, which erases all user data."
-    },
-    {
-      "key": "recovery_and_rom",
-      "title_ru": "Прошить Recovery из релиза + ROM",
-      "title_en": "Flash release Recovery + ROM",
-      "desc_ru": "Сначала записывает recovery.img из релиза через Fastboot, затем прошивает OTA через sideload.",
-      "desc_en": "Flashes recovery.img from the release via Fastboot first, then sideloads the OTA zip.",
-      "erases_ru": "Разделы recovery_a/b будут перезаписаны; при смене прошивки также нужен Format Data.",
-      "erases_en": "recovery_a/b will be overwritten; Format Data is needed when switching ROMs."
-    },
-    {
-      "key": "download_only",
-      "title_ru": "Только скачать, склеить и проверить SHA-256",
-      "title_en": "Download, rejoin & verify SHA-256 only",
-      "desc_ru": "Сохраняет готовый проверенный .zip в ~/cerro-install/downloads без прошивки.",
-      "desc_en": "Saves the joined, SHA-256 verified .zip into ~/cerro-install/downloads without flashing."
-    }
-  ]
+ "repo": "infinity-x-cerro",
+ "kind": "rom",
+ "demo_mode": "sideload",
+ "version": "v4.3",
+ "title_ru": "Project Infinity X 17",
+ "title_en": "Project Infinity X 17",
+ "connect_ru": "Подключите телефон в Android (с отладкой по USB), в Recovery, в режиме ADB Sideload или в Fastboot.",
+ "connect_en": "Connect your phone in Android (USB debugging on), Recovery, ADB Sideload, or Fastboot.",
+ "modes": [
+  {
+   "key": "update",
+   "title_ru": "Обновить прошивку (данные сохраняются)",
+   "title_en": "Update ROM (keep apps and data)",
+   "desc_ru": "Архив ставится в неактивный слот через ADB Sideload, приложения и файлы остаются.",
+   "desc_en": "Installs into the inactive slot over ADB Sideload, apps and files stay."
+  },
+  {
+   "key": "clean",
+   "title_ru": "Чистая установка (переход с другой прошивки)",
+   "title_en": "Clean install (switching from another ROM)",
+   "desc_ru": "Прошивка через ADB Sideload, после неё Format data в Recovery.",
+   "desc_en": "The ROM over ADB Sideload, then Format data in Recovery.",
+   "erases_ru": "При переходе с другой прошивки потребуется Format Data в Recovery — все данные телефона сотрутся.",
+   "erases_en": "Switching from another ROM requires Format Data in Recovery, which erases all user data."
+  },
+  {
+   "key": "recovery_and_rom",
+   "title_ru": "Прошить Recovery из релиза + ROM",
+   "title_en": "Flash release Recovery + ROM",
+   "desc_ru": "Сначала recovery.img через Fastboot в оба слота, затем прошивка через ADB Sideload.",
+   "desc_en": "First recovery.img over Fastboot to both slots, then the ROM over ADB Sideload.",
+   "erases_ru": "Разделы recovery_a/b будут перезаписаны; при смене прошивки также нужен Format Data.",
+   "erases_en": "recovery_a/b will be overwritten; Format Data is needed when switching ROMs."
+  },
+  {
+   "key": "download_only",
+   "title_ru": "Только скачать, склеить и проверить SHA-256",
+   "title_en": "Download, rejoin & verify SHA-256 only",
+   "desc_ru": "Сохраняет готовый проверенный .zip в ~/cerro-install/downloads без прошивки.",
+   "desc_en": "Saves the joined, SHA-256 verified .zip into ~/cerro-install/downloads without flashing."
+  }
+ ],
+ "device": "cerro",
+ "device_name": "nubia Z60 Ultra",
+ "codenames": [
+  "cerro",
+  "nx721j",
+  "pineapple"
+ ],
+ "accent": [
+  "#3f9bff",
+  "#2b50ff",
+  "#22d3ee"
+ ],
+ "file_re": "\\.zip$",
+ "part_re": "\\.zip\\.part[-_]?\\d+$",
+ "web_connect_ru": "Загрузите телефон в Recovery и откройте Apply update → Apply from ADB. Прошивает сама страница, программы ставить не нужно.",
+ "web_connect_en": "Boot the phone into Recovery and open Apply update → Apply from ADB. The page itself does the flashing, no programs needed.",
+ "demo_assets": [
+  {
+   "name": "init_boot.img",
+   "size": 8388608
+  },
+  {
+   "name": "Project_Infinity-X-4.3-cerro-10.12.2026-GAPPS-UNOFFICIAL.zip.part-00",
+   "size": 1939865600
+  },
+  {
+   "name": "Project_Infinity-X-4.3-cerro-10.12.2026-GAPPS-UNOFFICIAL.zip.part-01",
+   "size": 1695754057
+  },
+  {
+   "name": "recovery.img",
+   "size": 104857600
+  },
+  {
+   "name": "SHA256SUMS",
+   "size": 556
+  }
+ ]
 }
